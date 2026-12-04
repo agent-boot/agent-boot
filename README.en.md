@@ -96,6 +96,8 @@ go run ./scripts/build.go -version 0.1.0
 
 Run from the repository root. The build script generates six executables and `dist/SHA256SUMS` with CGO disabled. It does not upload release assets. See [validation details](docs/验证记录.md) for native tests versus cross-compilation; Windows/macOS installations have not been tested on physical machines in this run.
 
+Maintainers can publish through **Actions → Release → Run workflow** with a version tag such as `v0.1.0`. First add matching release notes at `docs/releases/<tag>.md`. The manually triggered workflow tests the source, builds and checks all six executables, then creates the Release with its binaries and `SHA256SUMS`. It uses GitHub's temporary repository token; no personal token is needed. An existing release with the same tag causes the command to fail instead of overwriting assets.
+
 Add tools to `internal/boot/catalog.go` with version probes, dependencies, platform-specific installers, requirements, and help text. Add English messages to `internal/boot/i18n.go`, update the tool tables, and test installed/missing/failure paths. Installation commands are fixed program/argument arrays; Windows batch launchers use PowerShell with literal argument quoting.
 
 Official installation references, checked on **2026-12-04**, are linked in the [Chinese README](README.md#安装依据).

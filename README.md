@@ -197,6 +197,8 @@ go run ./scripts/build.go -version 0.1.0
 
 结果位于 `dist/`，使用 `CGO_ENABLED=0`、`-trimpath` 和版本注入。构建脚本可在 Windows/macOS/Linux 上运行，需要从仓库根目录执行。生成文件不会自动发布到 Releases。
 
+维护者可以在仓库 **Actions → Release → Run workflow** 中指定版本标签（例如 `v0.1.0`）发布。该流程先运行测试与静态检查，再构建六个平台程序、验证 SHA256，最后创建 Release 并上传六个程序及 `SHA256SUMS`。需要先添加对应的 `docs/releases/<标签>.md` 发布说明；流程只在手动触发时运行，使用 GitHub 提供的临时仓库令牌，无需配置个人 Token。已有同名 Release 时发布命令会报错，不覆盖附件。
+
 单独交叉构建示例（POSIX shell）：
 
 ```sh
