@@ -1,0 +1,5 @@
+/dist/
+/agent-boot
+/agent-boot.exe
+*.test
+coverage.out
